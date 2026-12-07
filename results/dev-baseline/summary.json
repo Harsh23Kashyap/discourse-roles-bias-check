@@ -1,0 +1,33 @@
+{
+ "round": 9,
+ "articles": 300,
+ "no_context": {
+  "precision": 0.1993006993006993,
+  "recall": 0.6,
+  "f1": 0.2992125984251968,
+  "threshold": 0.2,
+  "test_articles": 30,
+  "test_sentences": 828,
+  "test_positives": 95
+ },
+ "context": {
+  "precision": 0.14761904761904762,
+  "recall": 0.6526315789473685,
+  "f1": 0.2407766990291262,
+  "threshold": 0.06,
+  "test_articles": 30,
+  "test_sentences": 828,
+  "test_positives": 95
+ },
+ "context_minus_no_context_f1": {
+  "diff": -0.05843589939607066,
+  "ci95": [
+   -0.11582898994095503,
+   0.02914371665087666
+  ],
+  "bootstrap_se": 0.03739289177871175,
+  "clusters": "triples"
+ },
+ "scaled_se_at_cohort": 0.012464297259570583,
+ "seconds": 3.2
+}

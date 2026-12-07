@@ -1,0 +1,61 @@
+{
+  "paper": {
+    "title": "Sentence-level Media Bias Analysis Informed by Discourse Structures",
+    "version": "EMNLP 2022, ACL Anthology 2022.emnlp-main.682 (PDF created 2024-04-05 per pdfinfo)",
+    "url": "https://aclanthology.org/2022.emnlp-main.682.pdf",
+    "pdf_sha256": "9f0cd90e8822e72c28f2eb00cefb97e7a605b161cb7df1ec81818220bc44bc96"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "2 Related Work",
+    "3 The Distillation Model (3.1 Bias detection layers, 3.2 Global discourse role prediction layers, 3.3 Local discourse relation prediction layers, 3.4 The Learning Objective)",
+    "4.1 Datasets",
+    "4.2 Teacher Models",
+    "4.3 Baseline Models",
+    "4.4 Feature Concatenation Models",
+    "4.5 Experimental Setting",
+    "4.6 Experimental Results",
+    "4.7 Analysis",
+    "5 Conclusions",
+    "6 Limitations",
+    "7 Ethical Considerations"
+  ],
+  "pages_total": 11,
+  "pages_read": 9,
+  "pages_skimmed": 2,
+  "pages_skimmed_list": ["10 (references)", "11 (references)"],
+  "figures_total": 1,
+  "figures_inspected": [
+    "Figure 1 (page 5, rendered as an image at 80 dpi)",
+    "Table 7 (page 8, rendered as an image at 80 dpi and checked against the text extraction)",
+    "Tables 1 to 6, 8 and 9 (read from the text extraction; columns intact)"
+  ],
+  "code": {
+    "repo": "https://github.com/yuanyuanlei-nlp/bias_sentence_discourse_emnlp_2022",
+    "commit": "cc3fbf26bc3f0776ef22a38e94e72e971d73c98d",
+    "license": "none (no LICENSE file); private use only",
+    "files_read": [
+      {"path": "README.md", "lines": 71},
+      {"path": "data.py", "lines": 86},
+      {"path": "model.py (class and layer definitions only)", "lines": 149},
+      {"path": "train.py (fold lists, epochs and data paths only, lines 35 to 45, 69, 93 to 123, 179 to 195)", "lines": 650}
+    ]
+  },
+  "excluded": [
+    {"path": "Teachers/Teacher_local/teacher_local_comparison.py, teacher_local_contingency.py", "reason": "local PDTB relation teachers are not reproduced; PDTB 2.0 is an LDC corpus"},
+    {"path": "Teachers/Teacher_local/PDTB2_data/*.tsv", "reason": "processed LDC corpus; not used"},
+    {"path": "train.py training and evaluation loops beyond the lines listed", "reason": "fine-tuning loop is not reproduced on CPU; the mechanism will be reimplemented with frozen embeddings"},
+    {"path": "BiasedSents/", "reason": "second dataset not in the primary experiment"}
+  ],
+  "open_questions": [
+    "The abstract and Section 4.6 give the full model's BiasedSents recall gain as 8.62, but Table 7 gives 85.17 minus 77.24 = 7.93 for the full model, matching Table 8's overall +7.93. The 8.62 equals the local-only distillation row (85.86 minus 77.24).",
+    "Section 4.6 says feature concatenation gains reach 'up to 1.35% on precision and up to 1.97% on recall'. Those equal the BASIL '+ Both Global and Local' row, while single rows in Table 7 show larger gains (BASIL +Global precision +1.94, BASIL +Local recall +2.95, BiasedSents +Local recall +3.10).",
+    "The paper describes 8 discourse roles, but model.py's discourse classifier outputs 9 classes and data.py reads 9 probability columns per sentence. The 9th class is not explained in the files read.",
+    "The teacher probability files train.py reads (BASIL_discourse_probability, BASIL_comp_probability, BASIL_cont_probability) are not released, so the paper's exact discourse features cannot be replayed.",
+    "The bias label is informational bias only: data.py sets label 1 when any annotation has bias == 'Informational'. My recount gives 1,222 such sentences out of 7,977 (Table 4 agrees); 447 sentences carry a lexical-bias annotation.",
+    "The significance test (Student t-test, p below 2e-6) does not state its unit (folds, sentences or runs).",
+    "Global-only distillation lowers BiasedSents recall (76.55 against 77.24 for RoBERTa + context); the text's 'recall by up to 5.07%' covers BASIL only."
+  ]
+}

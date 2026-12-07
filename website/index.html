@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <title>Discourse roles and sentence-level media bias: a reduced-scale test</title>
+  <meta name="description" content="A local, reduced-scale test of whether news discourse roles help a classifier find informationally biased sentences on BASIL, with a viewer for real article triples.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <main id="main">
+    <header class="hero">
+      <div class="hero-text">
+        <p class="kicker">An independent reading of an EMNLP 2022 paper</p>
+        <h1>Do discourse roles help find biased sentences in the news?</h1>
+        <p>A news story has a structure: some sentences report the main event, others give its consequences, earlier history, an anecdote or a journalist's evaluation. Lei, Huang, Wang and Beauchamp asked whether knowing each sentence's role helps a model find informational bias, the selective facts and framing that tilt a report without opinionated words.</p>
+        <p>They tested it on BASIL, where Fox News, The New York Times and HuffPost each cover the same event. Adding discourse-role features to a fine-tuned RoBERTa model raised sentence-level bias F1 by <strong>+1.67 points</strong> in their Table 7.</p>
+        <p>We set that claim beside a smaller local test with frozen embeddings. The setup differs from the paper's; the study section below explains how, and the viewer lets you check real cases.</p>
+        <p><a class="action" href="#viewer">Open the case viewer</a></p>
+      </div>
+      <figure class="hero-sheet" id="preview" aria-labelledby="preview-cap">
+        <figcaption id="preview-cap">One saved case: the Fox News article of the first triple in the viewer. Left notch: a sentence the annotators marked as informational bias. Right ticks: sentences flagged by the context arm (A) and the arm with roles (B).</figcaption>
+        <div id="preview-ladder" class="preview-ladder"></div>
+      </figure>
+    </header>
+
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" hidden>
+      <p>The saved results could not be loaded. The file may be missing or damaged, or the connection dropped.</p>
+      <button id="retry" type="button">Retry</button>
+    </div>
+
+    <div id="app" hidden>
+      <section id="paper" aria-labelledby="paper-h">
+        <h2 id="paper-h">The paper: discourse roles in a fine-tuned bias classifier</h2>
+        <div class="prose">
+          <p><strong>What it set out to do.</strong> Show that a sentence's function in a news story is a useful signal for sentence-level media bias, beyond the words of the sentence and its neighbours.</p>
+          <p><strong>Method, in plain terms.</strong> A teacher model trained on the NewsDiscourse corpus assigns each sentence a probability for each discourse role (main event, consequence, current context, previous event, historical event, anecdotal event, evaluation, expectation). The paper adds these role probabilities, and local discourse relations, to a RoBERTa-base encoder fine-tuned with a Bi-LSTM over the article, and evaluates with ten-fold cross-validation over BASIL articles. Its headline model distills the discourse knowledge into the bias model; the result tested here is the simpler one, concatenating the role features with the sentence and article context.</p>
+        </div>
+        <h3 id="repro-h">Reproduction on the development fold: our frozen baseline against the paper's model</h3>
+        <ul class="claims">
+          <li data-claim="C14"></li>
+          <li data-claim="C12"></li>
+          <li data-claim="C13"></li>
+        </ul>
+      </section>
+
+      <section id="study" aria-labelledby="study-h">
+        <h2 id="study-h">Our reduced test: frozen embeddings, role probabilities added or not</h2>
+        <h3>Setup of the reduced test</h3>
+        <ul class="claims">
+          <li data-claim="C15"></li>
+          <li data-claim="C2"></li>
+          <li data-claim="C17"></li>
+          <li data-claim="C5"></li>
+        </ul>
+        <h3>Result in the reduced setup, rounds 0 to 8</h3>
+        <ul class="claims">
+          <li data-claim="C1"></li>
+          <li data-claim="C3"></li>
+          <li data-claim="C4"></li>
+          <li data-claim="C7"></li>
+          <li data-claim="C6"></li>
+        </ul>
+        <figure class="chart" aria-labelledby="chart-cap">
+          <figcaption id="chart-cap">F1 differences in the reduced setup, in points, with 95% paired-bootstrap intervals over 90 article triples. Grey band: the tie margin. Dashed line: the paper's reported gain.</figcaption>
+          <div id="chart" class="chart-body"></div>
+        </figure>
+        <h3>Per arm in the reduced setup</h3>
+        <ul class="claims">
+          <li data-claim="C8"></li>
+          <li data-claim="C9"></li>
+        </ul>
+        <p class="note">Why the result can differ from the paper: the encoder here is frozen and small, the heads are linear, and the role probabilities come from a classifier we trained ourselves, because the paper's teacher outputs are not released. A gain that needs fine-tuning cannot show up in this setup.</p>
+      </section>
+
+      <section id="viewer" aria-labelledby="viewer-h">
+        <h2 id="viewer-h">Case viewer: one article triple from the reduced test</h2>
+        <p class="prose">Pick a triple, choose which two arms to compare, then step through sentences. Every count here is read from the saved per-sentence records of the sealed run. No article text is shown; the sentences are numbered in reading order.</p>
+        <div class="controls">
+          <div class="field">
+            <label for="case-select">Article triple</label>
+            <select id="case-select"></select>
+          </div>
+          <fieldset class="field">
+            <legend>Compare</legend>
+            <div class="seg">
+              <input type="radio" name="cmp" id="cmp-AB" value="A,B" checked><label for="cmp-AB">A against B</label>
+              <input type="radio" name="cmp" id="cmp-BS" value="B,S"><label for="cmp-BS">B against S</label>
+            </div>
+          </fieldset>
+        </div>
+        <p id="cmp-note" class="note" aria-live="polite"></p>
+        <h3 id="case-title"></h3>
+        <div id="ladders" class="ladders"></div>
+        <div class="evidence-panel">
+          <h3>Evidence for one sentence</h3>
+          <div class="controls">
+            <div class="field">
+              <label for="art-select">Article</label>
+              <select id="art-select"></select>
+            </div>
+            <div class="field">
+              <label for="sent-select">Sentence</label>
+              <select id="sent-select"></select>
+            </div>
+            <div class="field buttons">
+              <button id="prev" type="button">Previous</button>
+              <button id="next" type="button">Next</button>
+            </div>
+          </div>
+          <div id="evidence" class="evidence" aria-live="polite"></div>
+          <div class="controls">
+            <div class="field buttons">
+              <button id="play" type="button">Read through</button>
+              <button id="pause" type="button">Pause</button>
+              <button id="reset" type="button">Reset</button>
+            </div>
+            <p class="note">Read through: <span id="playstate">paused</span></p>
+          </div>
+          <p id="static-note" class="note" hidden>Reduced motion is on, so the read-through is off; use Previous and Next.</p>
+        </div>
+        <div class="export">
+          <button id="export" type="button" class="primary">Download this case</button>
+          <p class="note">A JSON file with the per-article counts for the two compared arms, the sentences where they disagree, and the data version and hash. <code>website/tools/check_export.py</code> recomputes every count from the bundled data.</p>
+        </div>
+      </section>
+
+      <section id="checks" aria-labelledby="checks-h">
+        <h2 id="checks-h">Checks on the reduced-test outputs</h2>
+        <ul class="claims">
+          <li data-claim="C10"></li>
+          <li data-claim="C11"></li>
+          <li data-claim="C18"></li>
+        </ul>
+      </section>
+
+      <section id="limits" aria-labelledby="limits-h">
+        <h2 id="limits-h">Limits, unrun work and sources</h2>
+        <details class="methods">
+          <summary>Not measured or not run</summary>
+          <div class="body">
+            <ul class="claims">
+              <li data-claim="C16"></li>
+              <li data-claim="C19"></li>
+            </ul>
+            <p>The baseline fidelity file was written after the development runs printed, so its tolerance was not stated in advance. One seed; the heads are deterministic given the data.</p>
+          </div>
+        </details>
+        <details class="sources">
+          <summary>Sources and licenses</summary>
+          <div class="body">
+            <ul>
+              <li>Paper: Yuanyuan Lei, Ruihong Huang, Lu Wang, Nick Beauchamp. Sentence-level Media Bias Analysis Informed by Discourse Structures. EMNLP 2022. <a href="https://aclanthology.org/2022.emnlp-main.682/">ACL Anthology page</a>, CC BY 4.0.</li>
+              <li>BASIL (Fan et al., EMNLP-IJCNLP 2019): <a href="https://github.com/launchnlp/BASIL">github.com/launchnlp/BASIL</a>. No license file, so this page shows only sentence positions, the binary bias labels and our model outputs, never article text.</li>
+              <li>NewsDiscourse (Choubey et al., ACL 2020): <a href="https://github.com/prafulla77/Discourse_Profiling">github.com/prafulla77/Discourse_Profiling</a>. No license file; used locally to train the role classifier.</li>
+              <li>Encoder: potion-base-8M by Minish Lab, MIT license, used through model2vec.</li>
+              <li>Design review used the Unslop signs list by Damir Sokolovsky, CC BY 4.0.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <p>Built by Harsh Kashyap.</p>
+    <p>An independent study of Sentence-level Media Bias Analysis Informed by Discourse Structures; not affiliated with or endorsed by its authors.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

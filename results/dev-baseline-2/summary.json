@@ -1,0 +1,55 @@
+{
+ "round": 9,
+ "articles": 300,
+ "no_context": {
+  "precision": 0.17114914425427874,
+  "recall": 0.7368421052631579,
+  "f1": 0.2777777777777778,
+  "threshold": 0.14,
+  "C": 0.01,
+  "test_articles": 30,
+  "test_sentences": 828,
+  "test_positives": 95
+ },
+ "context": {
+  "precision": 0.17435897435897435,
+  "recall": 0.7157894736842105,
+  "f1": 0.28041237113402057,
+  "threshold": 0.16,
+  "C": 0.001,
+  "test_articles": 30,
+  "test_sentences": 828,
+  "test_positives": 95
+ },
+ "context_plus_9_noise": {
+  "precision": 0.18475073313782991,
+  "recall": 0.6631578947368421,
+  "f1": 0.2889908256880734,
+  "threshold": 0.18,
+  "C": 0.001,
+  "test_articles": 30,
+  "test_sentences": 828,
+  "test_positives": 95
+ },
+ "context_minus_no_context_f1": {
+  "diff": 0.0026345933562428314,
+  "ci95": [
+   -0.01966646060864134,
+   0.04013995064314228
+  ],
+  "bootstrap_se": 0.0151880394836608,
+  "clusters": "triples",
+  "scaled_se_at_cohort": 0.005062679827886933
+ },
+ "noise_minus_context_f1": {
+  "diff": 0.008578454554052761,
+  "ci95": [
+   -0.0092200448000632,
+   0.02459954564882371
+  ],
+  "bootstrap_se": 0.008520023958619114,
+  "clusters": "triples",
+  "scaled_se_at_cohort": 0.002840007986206371
+ },
+ "seconds": 3.7
+}

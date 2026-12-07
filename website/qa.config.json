@@ -1,0 +1,143 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "discourse-bias-viewer"
+ ],
+ "steps": [
+  {
+   "name": "choose a triple",
+   "actions": [
+    {
+     "select": [
+      "#case-select",
+      "5"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#case-title",
+      "Triple 5,"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "compare B against S",
+   "actions": [
+    {
+     "click": "label[for=cmp-BS]"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#cmp-note",
+      "B against S"
+     ]
+    },
+    {
+     "count": [
+      ".ladder-col",
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "inspect sentence 3",
+   "actions": [
+    {
+     "select": [
+      "#sent-select",
+      "3"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#evidence",
+      "sentence 3 of"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "next sentence",
+   "actions": [
+    {
+     "click": "#next"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#evidence",
+      "sentence 4 of"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "click a rung in the second article",
+   "actions": [
+    {
+     "click": ".ladder-col:nth-child(2) .rung[data-sent='1']"
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#evidence",
+      "sentence 2 of"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open limits",
+   "actions": [
+    {
+     "click": "details.methods summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "details.methods .body"
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   },
+   {
+    "visible": "#static-note"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "colorSchemes": [
+  "dark"
+ ],
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 website/tools/check_export.py {file}"
+ },
+ "minTabStops": 5
+}

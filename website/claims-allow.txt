@@ -1,0 +1,7 @@
+# Structural numbers that are not study results
+# publication year of the paper and the BASIL dataset
+2022
+2019
+2020
+# license version (CC BY 4.0)
+4.0

@@ -1,0 +1,17 @@
+{
+ "ran": true,
+ "command": "cd ../../toolkit && python3 -m prt heavy -- ./environment/.venv/bin/python -c \"from prt.integrity import run_with_receipt; r = run_with_receipt(['./environment/.venv/bin/python', './src/run_extension.py'], './results/extension-run-1-receipt.json.gz', timeout=3600, env={'HF_HUB_OFFLINE': '1', 'PATH': '/usr/bin:/bin', 'HOME': '/tmp'}); print(r['returncode'], r['seconds'])\"",
+ "started": "2026-12-02T09:32:42+0530",
+ "finished": "2026-12-02T09:35:39+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension-run-1/summary.json",
+  "results/extension-run-1/A_context-predictions.jsonl",
+  "results/extension-run-1/B_context_roles-predictions.jsonl",
+  "results/extension-run-1/S_context_shuffled_roles-predictions.jsonl",
+  "results/extension-run-1/progress.jsonl",
+  "results/extension-run-1-receipt.json.gz",
+  "results/extension-run-1-console.log"
+ ],
+ "receipts": 1
+}

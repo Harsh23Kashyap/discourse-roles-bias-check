@@ -1,0 +1,81 @@
+{
+ "label": "clean rerun",
+ "environment": "same locked environment (environment/.venv from environment/uv.lock, no rebuild); python -B with PYTHONDONTWRITEBYTECODE=1 and PYTHONPYCACHEPREFIX set to an absent directory so no bytecode is read or written; HF_HUB_OFFLINE=1, HOME=/tmp, PATH=/usr/bin:/bin; the runner keeps no computed caches",
+ "commands": [
+  "cd <toolkit> && python3 -m prt heavy -- <package>/environment/.venv/bin/python -B -c \"from prt.integrity import run_with_receipt; r = run_with_receipt(['<package>/environment/.venv/bin/python', '-B', '<package>/scripts/rerun_clean.py', 'results/rerun-1'], '<package>/results/rerun-1-receipt.json.gz', timeout=3600, env={'HF_HUB_OFFLINE': '1', 'PATH': '/usr/bin:/bin', 'HOME': '/tmp', 'PYTHONDONTWRITEBYTECODE': '1', 'PYTHONPYCACHEPREFIX': '<package>/.no-pycache'}); print(r['returncode'], r['seconds'])\"",
+  "cd <package> && environment/.venv/bin/python -B validate/compare_rerun.py"
+ ],
+ "command_note": "<package> and <toolkit> stand for the local package and toolkit folders; the absolute paths are kept out of this file",
+ "driver": "scripts/rerun_clean.py runs src/run_extension.py unchanged (seal check and overwrite refusal kept) with the output directory set to results/rerun-1",
+ "sealed_run": "results/extension-run-1",
+ "rerun_dir": "results/rerun-1",
+ "inputs": {
+  "results/extension-run-1/summary.json": "71c672cd1476ccfe9a87918365dd7d83b0a49041c038952bec74674c6561e042",
+  "results/extension-run-1/A_context-predictions.jsonl": "ea641ec87273d74592e452707a3b3746e37e7419db80aa2cdf3ddcbec88f0fe0",
+  "results/extension-run-1/B_context_roles-predictions.jsonl": "e5e6117da306cd5dc1f0434061baf2276d3474aca095d18a472e52a443a346b0",
+  "results/extension-run-1/S_context_shuffled_roles-predictions.jsonl": "da6d03551faee4c5b65e01c57bc5b4ca7b4cebb4bd0758e924096897c3017aaf",
+  "results/rerun-1/summary.json": "87b1768832ac5a546ef787cfdf24081bdee5d8adad36cc374a52928a91c32d24",
+  "results/rerun-1/A_context-predictions.jsonl": "ea641ec87273d74592e452707a3b3746e37e7419db80aa2cdf3ddcbec88f0fe0",
+  "results/rerun-1/B_context_roles-predictions.jsonl": "e5e6117da306cd5dc1f0434061baf2276d3474aca095d18a472e52a443a346b0",
+  "results/rerun-1/S_context_shuffled_roles-predictions.jsonl": "da6d03551faee4c5b65e01c57bc5b4ca7b4cebb4bd0758e924096897c3017aaf"
+ },
+ "receipt": {
+  "path": "results/rerun-1-receipt.json.gz",
+  "sha256": "69b0a533322eef3667b968c90021506884ae2a7b1bf3e74a304de72896a119ff"
+ },
+ "compared": [
+  "summary.A_context.f1",
+  "summary.B_context_roles.f1",
+  "summary.S_context_shuffled_roles.f1",
+  "sign(summary.B_minus_A_f1.diff)"
+ ],
+ "excluded_fields": [
+  "summary.seconds",
+  "progress.jsonl seconds",
+  "receipt timings"
+ ],
+ "tolerances": {
+  "summary.<arm>.f1": 0.001,
+  "sign(summary.B_minus_A_f1.diff)": "exact"
+ },
+ "pooled_f1_gaps": {
+  "summary.A_context.f1": 0.0,
+  "summary.B_context_roles.f1": 0.0,
+  "summary.S_context_shuffled_roles.f1": 0.0
+ },
+ "exact_equality_beyond_protocol": {
+  "summary.A_context.precision": true,
+  "summary.A_context.recall": true,
+  "summary.A_context.f1": true,
+  "summary.B_context_roles.precision": true,
+  "summary.B_context_roles.recall": true,
+  "summary.B_context_roles.f1": true,
+  "summary.S_context_shuffled_roles.precision": true,
+  "summary.S_context_shuffled_roles.recall": true,
+  "summary.S_context_shuffled_roles.f1": true,
+  "summary.B_minus_A_f1": true,
+  "summary.B_minus_S_f1": true,
+  "summary.discordant_sentences_A_B": true,
+  "summary.role_training_sentences": true,
+  "summary.rounds": true,
+  "A_context-predictions.article_order": true,
+  "A_context-predictions.y": true,
+  "A_context-predictions.pred": true,
+  "A_context-predictions.C": true,
+  "A_context-predictions.threshold": true,
+  "B_context_roles-predictions.article_order": true,
+  "B_context_roles-predictions.y": true,
+  "B_context_roles-predictions.pred": true,
+  "B_context_roles-predictions.C": true,
+  "B_context_roles-predictions.threshold": true,
+  "S_context_shuffled_roles-predictions.article_order": true,
+  "S_context_shuffled_roles-predictions.y": true,
+  "S_context_shuffled_roles-predictions.pred": true,
+  "S_context_shuffled_roles-predictions.C": true,
+  "S_context_shuffled_roles-predictions.threshold": true,
+  "progress.arm_round_rows": true
+ },
+ "max_abs_probability_gap": 0.0,
+ "matched": true,
+ "differences": []
+}

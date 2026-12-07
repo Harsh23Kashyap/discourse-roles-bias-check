@@ -1,0 +1,283 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "Adding 9 discourse-role probabilities changed pooled bias F1 by -0.50 points (30.22 against 30.72) over 90 BASIL article triples, with a 95% paired-bootstrap interval of -1.62 to +0.53.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-run-1/summary.json#/B_minus_A_f1",
+    "results/extension-validation.json#/recomputed/B_minus_A_f1",
+    "results/rerun.json#/pooled_f1_gaps"
+   ],
+   "display_values": [
+    "9",
+    "-0.50",
+    "30.22",
+    "30.72",
+    "90",
+    "95%",
+    "-1.62",
+    "+0.53"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "The cohort is 270 articles, 7,149 sentences and 1,127 bias sentences from rounds 0 to 8 of the paper's ten-fold scheme.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/checks/5",
+    "results/extension-validation.json#/checks/7",
+    "PROTOCOL.md#evaluation-cohort"
+   ],
+   "display_values": [
+    "270",
+    "7,149",
+    "1,127",
+    "0",
+    "8"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The registered target was the paper's +1.67 F1 gain (Table 7); the upper end of the interval is 1.14 points below it.",
+   "label": "clean rerun",
+   "evidence": [
+    "PROTOCOL.md#primary-endpoint",
+    "results/extension-run-1/summary.json#/B_minus_A_f1/ci95/1"
+   ],
+   "display_values": [
+    "+1.67",
+    "7",
+    "1.14"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Under the registered rules the result is inconclusive: the interval crosses zero and its lower end lies outside the 0.80-point tie margin.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/verdict",
+    "PROTOCOL.md#analysis-plan"
+   ],
+   "display_values": [
+    "0.80"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "The minimum detectable effect, estimated on the development fold, was 0.80 F1 points.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#analysis-plan",
+    "results/freeze.json"
+   ],
+   "display_values": [
+    "0.80"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "The two arms predict differently on 551 of 7,149 sentences, above the floor of 30.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/discordant_sentences_A_B"
+   ],
+   "display_values": [
+    "551",
+    "7,149",
+    "30"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "Against the shuffled-label control, role probabilities changed F1 by +0.45 points (30.22 against 29.77), interval -0.72 to +1.64.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-run-1/summary.json#/B_minus_S_f1",
+    "results/extension-validation.json#/recomputed/B_minus_S_f1"
+   ],
+   "display_values": [
+    "+0.45",
+    "30.22",
+    "29.77",
+    "-0.72",
+    "+1.64"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "Pooled precision and recall were 22.23 and 49.69 for the context arm, 21.98 and 48.36 with roles, and 21.38 and 48.98 with shuffled roles.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension-run-1/summary.json#/A_context",
+    "results/extension-run-1/summary.json#/B_context_roles",
+    "results/extension-run-1/summary.json#/S_context_shuffled_roles"
+   ],
+   "display_values": [
+    "22.23",
+    "49.69",
+    "21.98",
+    "48.36",
+    "21.38",
+    "48.98",
+    "30.72",
+    "30.22",
+    "29.77"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "Roles beat the context arm in 4 of 9 rounds (0, 3, 4 and 7); per-round F1 ranged from 26.81 to 36.81 for the context arm, 25.97 to 33.83 with roles and 21.09 to 34.98 with shuffled roles.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/recomputed/per_round"
+   ],
+   "display_values": [
+    "4",
+    "9",
+    "0",
+    "3",
+    "4",
+    "7",
+    "26.81",
+    "36.81",
+    "25.97",
+    "33.83",
+    "21.09",
+    "34.98"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "A separate validator passed 56 of 56 checks and rejected 9 of 9 planted corruptions.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-validation.json#/passed",
+    "results/extension-validation.json#/corruption_tests"
+   ],
+   "display_values": [
+    "56",
+    "56",
+    "9",
+    "9"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "A clean rerun reproduced every pooled F1 with a gap of 0.0 against a tolerance of 0.001, and every prediction was identical.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/pooled_f1_gaps",
+    "results/rerun.json#/tolerances"
+   ],
+   "display_values": [
+    "0.0",
+    "0.001"
+   ]
+  },
+  {
+   "id": "C12",
+   "text": "On the development fold (30 articles, 95 bias sentences) the frozen context baseline reached 28.04 F1 against the paper's 41.13, 13.1 points below, so only the relative effect is in scope.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md#verdict",
+    "results/dev-baseline-2-receipt.json.gz"
+   ],
+   "display_values": [
+    "30",
+    "95",
+    "28.04",
+    "41.13",
+    "13.1"
+   ]
+  },
+  {
+   "id": "C13",
+   "text": "The first development run, with C fixed at 1.0, gave 24.08 F1 with context against 29.92 without it and is kept as a failed attempt.",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md#verdict",
+    "results/dev-baseline-receipt.json.gz"
+   ],
+   "display_values": [
+    "1.0",
+    "24.08",
+    "29.92"
+   ]
+  },
+  {
+   "id": "C14",
+   "text": "The setup uses frozen potion-base-8M embeddings (256 dimensions) and logistic-regression heads instead of fine-tuned RoBERTa-base with a Bi-LSTM.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#methods",
+    "BASELINE_FIDELITY.md#ours"
+   ],
+   "display_values": [
+    "8",
+    "256"
+   ]
+  },
+  {
+   "id": "C15",
+   "text": "Role probabilities come from a classifier trained locally on the NewsDiscourse train split (502 documents, 10,621 sentences, 8 roles plus NA) because the paper's teacher probabilities are not released.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-1/summary.json#/role_training_sentences",
+    "PROTOCOL.md#data"
+   ],
+   "display_values": [
+    "502",
+    "10,621",
+    "8"
+   ]
+  },
+  {
+   "id": "C16",
+   "text": "The role classifier's held-out accuracy was not measured.",
+   "label": "unrun",
+   "evidence": [
+    "src/run_extension.py"
+   ],
+   "display_values": []
+  },
+  {
+   "id": "C17",
+   "text": "The cohort covers 9 of 10 folds; fold 9 was the development slice and is excluded.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#evaluation-cohort"
+   ],
+   "display_values": [
+    "9",
+    "10"
+   ]
+  },
+  {
+   "id": "C18",
+   "text": "The run printed 5,196 RuntimeWarning lines from matrix products out of 10,392 stderr lines, and all 21,447 predicted probabilities are finite and in [0, 1].",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension-run-1-receipt.json.gz",
+    "results/extension-validation.json#/checks/10"
+   ],
+   "display_values": [
+    "5,196",
+    "10,392",
+    "21,447",
+    "0",
+    "1"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "Paper-scale fine-tuning, BiasedSents, the distillation model and the PDTB local relation features were not run.",
+   "label": "unrun",
+   "evidence": [
+    "PROTOCOL.md#unrun"
+   ],
+   "display_values": []
+  }
+ ]
+}

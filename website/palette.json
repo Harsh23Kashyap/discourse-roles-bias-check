@@ -1,0 +1,148 @@
+{
+ "pairs": [
+  {
+   "name": "light ink text on paper",
+   "fg": "#1f1c17",
+   "bg": "#f7f4ec",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on paper",
+   "fg": "#5c564b",
+   "bg": "#f7f4ec",
+   "kind": "text"
+  },
+  {
+   "name": "light violet links and arm B on paper",
+   "fg": "#8e24a8",
+   "bg": "#f7f4ec",
+   "kind": "text"
+  },
+  {
+   "name": "light rung rules and chart axes on paper",
+   "fg": "#8a8274",
+   "bg": "#f7f4ec",
+   "kind": "ui"
+  },
+  {
+   "name": "light gold bias notch on paper",
+   "fg": "#1f1c17",
+   "bg": "#f7f4ec",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus outline on paper",
+   "fg": "#8e24a8",
+   "bg": "#f7f4ec",
+   "kind": "ui"
+  },
+  {
+   "name": "light ink text on sheet",
+   "fg": "#1f1c17",
+   "bg": "#fffdf8",
+   "kind": "text"
+  },
+  {
+   "name": "light muted text on sheet",
+   "fg": "#5c564b",
+   "bg": "#fffdf8",
+   "kind": "text"
+  },
+  {
+   "name": "light violet links and arm B on sheet",
+   "fg": "#8e24a8",
+   "bg": "#fffdf8",
+   "kind": "text"
+  },
+  {
+   "name": "light rung rules and chart axes on sheet",
+   "fg": "#8a8274",
+   "bg": "#fffdf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light gold bias notch on sheet",
+   "fg": "#1f1c17",
+   "bg": "#fffdf8",
+   "kind": "ui"
+  },
+  {
+   "name": "light focus outline on sheet",
+   "fg": "#8e24a8",
+   "bg": "#fffdf8",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink text on paper",
+   "fg": "#ece6d8",
+   "bg": "#1a1813",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on paper",
+   "fg": "#b5ad9c",
+   "bg": "#1a1813",
+   "kind": "text"
+  },
+  {
+   "name": "dark violet links and arm B on paper",
+   "fg": "#d7a6e8",
+   "bg": "#1a1813",
+   "kind": "text"
+  },
+  {
+   "name": "dark rung rules and chart axes on paper",
+   "fg": "#8f8778",
+   "bg": "#1a1813",
+   "kind": "ui"
+  },
+  {
+   "name": "dark gold bias notch on paper",
+   "fg": "#ece6d8",
+   "bg": "#1a1813",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus outline on paper",
+   "fg": "#d7a6e8",
+   "bg": "#1a1813",
+   "kind": "ui"
+  },
+  {
+   "name": "dark ink text on sheet",
+   "fg": "#ece6d8",
+   "bg": "#23201a",
+   "kind": "text"
+  },
+  {
+   "name": "dark muted text on sheet",
+   "fg": "#b5ad9c",
+   "bg": "#23201a",
+   "kind": "text"
+  },
+  {
+   "name": "dark violet links and arm B on sheet",
+   "fg": "#d7a6e8",
+   "bg": "#23201a",
+   "kind": "text"
+  },
+  {
+   "name": "dark rung rules and chart axes on sheet",
+   "fg": "#8f8778",
+   "bg": "#23201a",
+   "kind": "ui"
+  },
+  {
+   "name": "dark gold bias notch on sheet",
+   "fg": "#ece6d8",
+   "bg": "#23201a",
+   "kind": "ui"
+  },
+  {
+   "name": "dark focus outline on sheet",
+   "fg": "#d7a6e8",
+   "bg": "#23201a",
+   "kind": "ui"
+  }
+ ]
+}

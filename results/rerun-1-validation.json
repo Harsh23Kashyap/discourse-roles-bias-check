@@ -1,0 +1,621 @@
+{
+ "validator": "validate/validate_extension.py",
+ "label": "separately implemented local validation",
+ "inputs": {
+  "results/rerun-1/A_context-predictions.jsonl": "ea641ec87273d74592e452707a3b3746e37e7419db80aa2cdf3ddcbec88f0fe0",
+  "results/rerun-1/B_context_roles-predictions.jsonl": "e5e6117da306cd5dc1f0434061baf2276d3474aca095d18a472e52a443a346b0",
+  "results/rerun-1/S_context_shuffled_roles-predictions.jsonl": "da6d03551faee4c5b65e01c57bc5b4ca7b4cebb4bd0758e924096897c3017aaf",
+  "results/rerun-1/summary.json": "87b1768832ac5a546ef787cfdf24081bdee5d8adad36cc374a52928a91c32d24",
+  "results/rerun-1/progress.jsonl": "ea7c06d094e074265c725cb7f3ff357115f661b1a6cf5232d8197abfe4fc4766",
+  "PROTOCOL.md": "c3b8117fd1738817dc11bcf133842f47591b69cf267c926d04002317f0119e7e",
+  "results/freeze.json": "a7eafc5ff65d5f85803682b39672c862eef9058d05516e081ed3b085e9058177"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "sealed files (PROTOCOL.md, runner, lockfile) match results/freeze.json",
+   "ok": true,
+   "detail": "7 of 7 unchanged"
+  },
+  {
+   "name": "upstream fold lists found (10 folds of 10 triples)",
+   "ok": true,
+   "detail": "read as data from the private upstream clone at the protocol's commit"
+  },
+  {
+   "name": "A_context: 270 unique articles",
+   "ok": true,
+   "detail": "270 rows, 270 unique"
+  },
+  {
+   "name": "A_context: article prefix equals triple id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A_context: y, pred and prob lengths agree per article",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A_context: 7149 sentences and 1127 positives",
+   "ok": true,
+   "detail": "7149 sentences, 1127 positives"
+  },
+  {
+   "name": "A_context: 90 triples, each fox, hpo and nyt in one round",
+   "ok": true,
+   "detail": "90 triples"
+  },
+  {
+   "name": "A_context: rounds 0 to 8 only, 30 articles each",
+   "ok": true,
+   "detail": "{0: 30, 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30, 7: 30, 8: 30}"
+  },
+  {
+   "name": "A_context: one C and one threshold per round",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A_context: C in the protocol grid and threshold on the 0.05 to 0.95 grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A_context: probabilities finite and in [0, 1]",
+   "ok": true,
+   "detail": "7149 probabilities"
+  },
+  {
+   "name": "A_context: pred equals prob >= threshold",
+   "ok": true,
+   "detail": "0 sentences disagree"
+  },
+  {
+   "name": "A_context: round k test articles are the upstream fold k triples, fold 9 absent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B_context_roles: 270 unique articles",
+   "ok": true,
+   "detail": "270 rows, 270 unique"
+  },
+  {
+   "name": "B_context_roles: article prefix equals triple id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B_context_roles: y, pred and prob lengths agree per article",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B_context_roles: 7149 sentences and 1127 positives",
+   "ok": true,
+   "detail": "7149 sentences, 1127 positives"
+  },
+  {
+   "name": "B_context_roles: 90 triples, each fox, hpo and nyt in one round",
+   "ok": true,
+   "detail": "90 triples"
+  },
+  {
+   "name": "B_context_roles: rounds 0 to 8 only, 30 articles each",
+   "ok": true,
+   "detail": "{0: 30, 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30, 7: 30, 8: 30}"
+  },
+  {
+   "name": "B_context_roles: one C and one threshold per round",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B_context_roles: C in the protocol grid and threshold on the 0.05 to 0.95 grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B_context_roles: probabilities finite and in [0, 1]",
+   "ok": true,
+   "detail": "7149 probabilities"
+  },
+  {
+   "name": "B_context_roles: pred equals prob >= threshold",
+   "ok": true,
+   "detail": "0 sentences disagree"
+  },
+  {
+   "name": "B_context_roles: round k test articles are the upstream fold k triples, fold 9 absent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B_context_roles: same article order, rounds and triples as A_context",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B_context_roles: same gold labels as A_context, article by article",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S_context_shuffled_roles: 270 unique articles",
+   "ok": true,
+   "detail": "270 rows, 270 unique"
+  },
+  {
+   "name": "S_context_shuffled_roles: article prefix equals triple id",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S_context_shuffled_roles: y, pred and prob lengths agree per article",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S_context_shuffled_roles: 7149 sentences and 1127 positives",
+   "ok": true,
+   "detail": "7149 sentences, 1127 positives"
+  },
+  {
+   "name": "S_context_shuffled_roles: 90 triples, each fox, hpo and nyt in one round",
+   "ok": true,
+   "detail": "90 triples"
+  },
+  {
+   "name": "S_context_shuffled_roles: rounds 0 to 8 only, 30 articles each",
+   "ok": true,
+   "detail": "{0: 30, 1: 30, 2: 30, 3: 30, 4: 30, 5: 30, 6: 30, 7: 30, 8: 30}"
+  },
+  {
+   "name": "S_context_shuffled_roles: one C and one threshold per round",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S_context_shuffled_roles: C in the protocol grid and threshold on the 0.05 to 0.95 grid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S_context_shuffled_roles: probabilities finite and in [0, 1]",
+   "ok": true,
+   "detail": "7149 probabilities"
+  },
+  {
+   "name": "S_context_shuffled_roles: pred equals prob >= threshold",
+   "ok": true,
+   "detail": "0 sentences disagree"
+  },
+  {
+   "name": "S_context_shuffled_roles: round k test articles are the upstream fold k triples, fold 9 absent",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S_context_shuffled_roles: same article order, rounds and triples as A_context",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S_context_shuffled_roles: same gold labels as A_context, article by article",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A_context gold labels equal BASIL source labels (any Informational annotation)",
+   "ok": true,
+   "detail": "270 of 270 articles compared"
+  },
+  {
+   "name": "A_context: identity tp + fn = positives, tp + fp + fn + tn = sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "A_context: pooled P, R, F1 match summary.json",
+   "ok": true,
+   "detail": "recomputed P 0.222310 R 0.496894 F1 0.307186"
+  },
+  {
+   "name": "A_context: F1 equals 2PR/(P+R)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B_context_roles: identity tp + fn = positives, tp + fp + fn + tn = sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "B_context_roles: pooled P, R, F1 match summary.json",
+   "ok": true,
+   "detail": "recomputed P 0.219758 R 0.483585 F1 0.302190"
+  },
+  {
+   "name": "B_context_roles: F1 equals 2PR/(P+R)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S_context_shuffled_roles: identity tp + fn = positives, tp + fp + fn + tn = sentences",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "S_context_shuffled_roles: pooled P, R, F1 match summary.json",
+   "ok": true,
+   "detail": "recomputed P 0.213788 R 0.489796 F1 0.297654"
+  },
+  {
+   "name": "S_context_shuffled_roles: F1 equals 2PR/(P+R)",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "discordant A against B matches summary.json",
+   "ok": true,
+   "detail": "551 recomputed"
+  },
+  {
+   "name": "B_minus_A_f1: point difference matches summary.json",
+   "ok": true,
+   "detail": "-0.004996"
+  },
+  {
+   "name": "B_minus_A_f1: bootstrap interval matches summary.json within 0.0015",
+   "ok": true,
+   "detail": "recomputed [-0.016202, 0.005295], reported [-0.016202, 0.005295], largest gap 0.000000"
+  },
+  {
+   "name": "B_minus_S_f1: point difference matches summary.json",
+   "ok": true,
+   "detail": "0.004536"
+  },
+  {
+   "name": "B_minus_S_f1: bootstrap interval matches summary.json within 0.0015",
+   "ok": true,
+   "detail": "recomputed [-0.007219, 0.016436], reported [-0.007219, 0.016436], largest gap 0.000000"
+  },
+  {
+   "name": "protocol verdict from recomputed intervals equals verdict from reported intervals",
+   "ok": true,
+   "detail": "inconclusive against inconclusive"
+  },
+  {
+   "name": "progress.jsonl has one row per arm and round (27)",
+   "ok": true,
+   "detail": "27 rows"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two article rows in arm B",
+   "rejected": true,
+   "failed_checks": [
+    "B_context_roles: same article order, rounds and triples as A_context",
+    "B_context_roles: same gold labels as A_context, article by article",
+    "discordant A against B matches summary.json"
+   ]
+  },
+  {
+   "name": "reorder: swap two sentences inside one arm B article",
+   "rejected": true,
+   "failed_checks": [
+    "B_context_roles: same gold labels as A_context, article by article",
+    "discordant A against B matches summary.json"
+   ]
+  },
+  {
+   "name": "score change: raise one arm B probability above its threshold, prediction unchanged",
+   "rejected": true,
+   "failed_checks": [
+    "B_context_roles: pred equals prob >= threshold"
+   ]
+  },
+  {
+   "name": "score change: add 0.002 to arm B F1 in summary.json",
+   "rejected": true,
+   "failed_checks": [
+    "B_context_roles: pooled P, R, F1 match summary.json"
+   ]
+  },
+  {
+   "name": "membership change: move one triple's first article to round 1 in every arm",
+   "rejected": true,
+   "failed_checks": [
+    "A_context: 90 triples, each fox, hpo and nyt in one round",
+    "A_context: rounds 0 to 8 only, 30 articles each",
+    "A_context: one C and one threshold per round",
+    "A_context: round k test articles are the upstream fold k triples, fold 9 absent",
+    "B_context_roles: 90 triples, each fox, hpo and nyt in one round",
+    "B_context_roles: rounds 0 to 8 only, 30 articles each",
+    "B_context_roles: one C and one threshold per round",
+    "B_context_roles: round k test articles are the upstream fold k triples, fold 9 absent",
+    "S_context_shuffled_roles: 90 triples, each fox, hpo and nyt in one round",
+    "S_context_shuffled_roles: rounds 0 to 8 only, 30 articles each",
+    "S_context_shuffled_roles: one C and one threshold per round",
+    "S_context_shuffled_roles: round k test articles are the upstream fold k triples, fold 9 absent"
+   ]
+  },
+  {
+   "name": "membership change: drop the last article from every arm",
+   "rejected": true,
+   "failed_checks": [
+    "A_context: 270 unique articles",
+    "A_context: 7149 sentences and 1127 positives",
+    "A_context: 90 triples, each fox, hpo and nyt in one round",
+    "A_context: rounds 0 to 8 only, 30 articles each",
+    "B_context_roles: 270 unique articles",
+    "B_context_roles: 7149 sentences and 1127 positives",
+    "B_context_roles: 90 triples, each fox, hpo and nyt in one round",
+    "B_context_roles: rounds 0 to 8 only, 30 articles each",
+    "S_context_shuffled_roles: 270 unique articles",
+    "S_context_shuffled_roles: 7149 sentences and 1127 positives",
+    "S_context_shuffled_roles: 90 triples, each fox, hpo and nyt in one round",
+    "S_context_shuffled_roles: rounds 0 to 8 only, 30 articles each",
+    "A_context gold labels equal BASIL source labels (any Informational annotation)",
+    "A_context: identity tp + fn = positives, tp + fp + fn + tn = sentences",
+    "A_context: pooled P, R, F1 match summary.json",
+    "B_context_roles: identity tp + fn = positives, tp + fp + fn + tn = sentences",
+    "B_context_roles: pooled P, R, F1 match summary.json",
+    "S_context_shuffled_roles: identity tp + fn = positives, tp + fp + fn + tn = sentences",
+    "S_context_shuffled_roles: pooled P, R, F1 match summary.json",
+    "discordant A against B matches summary.json",
+    "B_minus_A_f1: point difference matches summary.json",
+    "B_minus_S_f1: point difference matches summary.json"
+   ]
+  },
+  {
+   "name": "label flip: one gold label in arm B",
+   "rejected": true,
+   "failed_checks": [
+    "B_context_roles: 7149 sentences and 1127 positives",
+    "B_context_roles: same gold labels as A_context, article by article",
+    "B_context_roles: identity tp + fn = positives, tp + fp + fn + tn = sentences",
+    "B_context_roles: pooled P, R, F1 match summary.json",
+    "B_minus_A_f1: point difference matches summary.json",
+    "B_minus_S_f1: point difference matches summary.json"
+   ]
+  },
+  {
+   "name": "label flip: the same gold label in all three arms",
+   "rejected": true,
+   "failed_checks": [
+    "A_context: 7149 sentences and 1127 positives",
+    "B_context_roles: 7149 sentences and 1127 positives",
+    "S_context_shuffled_roles: 7149 sentences and 1127 positives",
+    "A_context gold labels equal BASIL source labels (any Informational annotation)",
+    "A_context: identity tp + fn = positives, tp + fp + fn + tn = sentences",
+    "A_context: pooled P, R, F1 match summary.json",
+    "B_context_roles: identity tp + fn = positives, tp + fp + fn + tn = sentences",
+    "B_context_roles: pooled P, R, F1 match summary.json",
+    "S_context_shuffled_roles: identity tp + fn = positives, tp + fp + fn + tn = sentences",
+    "S_context_shuffled_roles: pooled P, R, F1 match summary.json",
+    "B_minus_A_f1: point difference matches summary.json",
+    "B_minus_S_f1: point difference matches summary.json"
+   ]
+  },
+  {
+   "name": "prediction flip: one arm A prediction with a matching probability",
+   "rejected": true,
+   "failed_checks": [
+    "A_context: pooled P, R, F1 match summary.json",
+    "discordant A against B matches summary.json",
+    "B_minus_A_f1: point difference matches summary.json"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": -0.004995771463453869,
+  "A_context": {
+   "tp": 560,
+   "fp": 1959,
+   "fn": 567,
+   "tn": 4063,
+   "precision": 0.22231044065105202,
+   "recall": 0.4968944099378882,
+   "f1": 0.30718595721338454
+  },
+  "B_context_roles": {
+   "tp": 545,
+   "fp": 1935,
+   "fn": 582,
+   "tn": 4087,
+   "precision": 0.21975806451612903,
+   "recall": 0.4835847382431233,
+   "f1": 0.3021901857499307
+  },
+  "S_context_shuffled_roles": {
+   "tp": 552,
+   "fp": 2030,
+   "fn": 575,
+   "tn": 3992,
+   "precision": 0.21378776142525174,
+   "recall": 0.4897959183673469,
+   "f1": 0.29765435427338904
+  },
+  "discordant_sentences_A_B": 551,
+  "B_minus_A_f1": {
+   "diff": -0.004995771463453869,
+   "ci95": [
+    -0.016202387969706255,
+    0.005294959259966388
+   ],
+   "bootstrap_se": 0.005531249411124356
+  },
+  "B_minus_S_f1": {
+   "diff": 0.00453583147654163,
+   "ci95": [
+    -0.007218691025698101,
+    0.016435725614984333
+   ],
+   "bootstrap_se": 0.006010063950743361
+  },
+  "verdict": "inconclusive",
+  "per_round": {
+   "A_context": {
+    "0": {
+     "f1": 0.26811594202898553,
+     "C": 0.01,
+     "threshold": 0.27
+    },
+    "1": {
+     "f1": 0.36813186813186816,
+     "C": 0.001,
+     "threshold": 0.17
+    },
+    "2": {
+     "f1": 0.3395061728395062,
+     "C": 0.001,
+     "threshold": 0.18
+    },
+    "3": {
+     "f1": 0.29,
+     "C": 0.001,
+     "threshold": 0.15
+    },
+    "4": {
+     "f1": 0.2909090909090909,
+     "C": 0.001,
+     "threshold": 0.08
+    },
+    "5": {
+     "f1": 0.30598669623059865,
+     "C": 0.001,
+     "threshold": 0.14
+    },
+    "6": {
+     "f1": 0.3325301204819277,
+     "C": 0.001,
+     "threshold": 0.16
+    },
+    "7": {
+     "f1": 0.2980561555075594,
+     "C": 0.1,
+     "threshold": 0.11
+    },
+    "8": {
+     "f1": 0.2689075630252101,
+     "C": 0.001,
+     "threshold": 0.23
+    }
+   },
+   "B_context_roles": {
+    "0": {
+     "f1": 0.2691131498470948,
+     "C": 0.1,
+     "threshold": 0.2
+    },
+    "1": {
+     "f1": 0.3383458646616541,
+     "C": 0.001,
+     "threshold": 0.22
+    },
+    "2": {
+     "f1": 0.3333333333333333,
+     "C": 0.001,
+     "threshold": 0.18
+    },
+    "3": {
+     "f1": 0.31746031746031744,
+     "C": 0.001,
+     "threshold": 0.14
+    },
+    "4": {
+     "f1": 0.29745042492917845,
+     "C": 0.001,
+     "threshold": 0.08
+    },
+    "5": {
+     "f1": 0.2903225806451613,
+     "C": 0.001,
+     "threshold": 0.16
+    },
+    "6": {
+     "f1": 0.3209169054441261,
+     "C": 0.001,
+     "threshold": 0.18
+    },
+    "7": {
+     "f1": 0.30472103004291845,
+     "C": 0.1,
+     "threshold": 0.1
+    },
+    "8": {
+     "f1": 0.2596685082872928,
+     "C": 0.01,
+     "threshold": 0.17
+    }
+   },
+   "S_context_shuffled_roles": {
+    "0": {
+     "f1": 0.2572347266881029,
+     "C": 0.1,
+     "threshold": 0.22
+    },
+    "1": {
+     "f1": 0.34220532319391633,
+     "C": 0.001,
+     "threshold": 0.22
+    },
+    "2": {
+     "f1": 0.34554973821989526,
+     "C": 0.001,
+     "threshold": 0.16
+    },
+    "3": {
+     "f1": 0.287292817679558,
+     "C": 0.001,
+     "threshold": 0.16
+    },
+    "4": {
+     "f1": 0.2933709449929478,
+     "C": 0.001,
+     "threshold": 0.08
+    },
+    "5": {
+     "f1": 0.29256594724220625,
+     "C": 0.001,
+     "threshold": 0.15
+    },
+    "6": {
+     "f1": 0.34977578475336324,
+     "C": 0.001,
+     "threshold": 0.15
+    },
+    "7": {
+     "f1": 0.2885375494071146,
+     "C": 0.1,
+     "threshold": 0.08
+    },
+    "8": {
+     "f1": 0.2108626198083067,
+     "C": 0.01,
+     "threshold": 0.21
+    }
+   }
+  },
+  "rounds_B_beats_A": [
+   0,
+   3,
+   4,
+   7
+  ]
+ },
+ "not_recomputed": [
+  "role_training_sentences (10,621) is read from summary.json, not recounted from NewsDiscourse"
+ ],
+ "bootstrap": {
+  "unit": "article triple",
+  "draws": 2000,
+  "seed": 0,
+  "rng": "numpy default_rng, percentile 2.5 and 97.5",
+  "interval_tolerance": 0.0015
+ }
+}
