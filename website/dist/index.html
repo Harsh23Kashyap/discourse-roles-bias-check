@@ -38,7 +38,7 @@
       <section id="paper" aria-labelledby="paper-h">
         <h2 id="paper-h">The paper: discourse roles in a fine-tuned bias classifier</h2>
         <div class="prose">
-          <p><strong>What it set out to do.</strong> Show that a sentence's function in a news story is a useful signal for sentence-level media bias, beyond the words of the sentence and its neighbours.</p>
+          <p><strong>Research question.</strong> Show that a sentence's function in a news story is a useful signal for sentence-level media bias, beyond the words of the sentence and its neighbours.</p>
           <p><strong>Method, in plain terms.</strong> A teacher model trained on the NewsDiscourse corpus assigns each sentence a probability for each discourse role (main event, consequence, current context, previous event, historical event, anecdotal event, evaluation, expectation). The paper adds these role probabilities, and local discourse relations, to a RoBERTa-base encoder fine-tuned with a Bi-LSTM over the article, and evaluates with ten-fold cross-validation over BASIL articles. Its headline model distills the discourse knowledge into the bias model; the result tested here is the simpler one, concatenating the role features with the sentence and article context.</p>
         </div>
         <h3 id="repro-h">Reproduction on the development fold: our frozen baseline against the paper's model</h3>
