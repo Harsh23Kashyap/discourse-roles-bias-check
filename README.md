@@ -55,7 +55,7 @@ The primary result carries `actual local execution`, `separately implemented loc
 Our code is MIT (LICENSE). The paper is CC BY 4.0. BASIL and NewsDiscourse have no license file and are not redistributed. potion-base-8M and model2vec are MIT. Details are in DATA_AND_LICENSES.md and THIRD_PARTY_NOTICES.md.
 
 ## Assistance and affiliation
-This project was prepared with AI assistance and checked by running the code locally. It is not affiliated with or endorsed by the paper's authors or their institutions.
+The code was checked by running it locally. It is not affiliated with or endorsed by the paper's authors or their institutions.
 
 ## Running the scripts from this repository
 
