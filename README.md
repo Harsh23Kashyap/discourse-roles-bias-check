@@ -1,5 +1,8 @@
 # Discourse roles and sentence-level media bias: a reduced-scale check
 
+[Open the study and case explorer](https://harsh23kashyap.github.io/discourse-roles-bias-check/)
+
+
 This project tests one claim from Lei, Huang, Wang and Beauchamp, "Sentence-level Media Bias Analysis Informed by Discourse Structures" (EMNLP 2022, https://aclanthology.org/2022.emnlp-main.682/): that discourse-role features raise sentence-level informational-bias F1 on the BASIL corpus. It runs on a laptop CPU with a frozen encoder, so it checks the direction of the effect, not the paper's absolute scores.
 
 ## Question
